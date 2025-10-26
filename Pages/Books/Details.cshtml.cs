@@ -25,11 +25,13 @@ namespace Sebastian_Ioana_Lab2.Pages.Books
             {
                 return NotFound();
             }
-
             Book = await _context.Book
-                .Include(b => b.Publisher)
-                .Include(b => b.Author)
-                .FirstOrDefaultAsync(m => m.ID == id);
+                   .Include(b => b.Publisher)
+                   .Include(b => b.Author)
+                   .Include(b => b.BookCategories)
+                       .ThenInclude(bc => bc.Category)
+                   .AsNoTracking()
+                   .FirstOrDefaultAsync(m => m.ID == id);
 
             if (Book == null)
             {
