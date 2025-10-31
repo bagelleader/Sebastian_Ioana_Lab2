@@ -1,36 +1,68 @@
-﻿@page
+﻿@page "{id:int?}"
 @model Sebastian_Ioana_Lab2.Pages.Publishers.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Publishers";
 }
 
-<h1>Index</h1>
+<h1>Publishers</h1>
 
 <p>
-    <a asp-page="Create">Create New</a>
+    <a asp-page="Create" class="btn btn-success mb-3">Create New</a>
 </p>
-<table class="table">
+
+<table class="table table-striped">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Publisher[0].PublisherName)
-            </th>
+            <th>Publisher name</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.Publisher) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.PublisherName)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model.PublisherData.Publishers)
+        {
+            var selectedRow = item.ID == Model.PublisherID ? "table-success" : "";
+            <tr class="@selectedRow">
+                <td>
+                    <!-- când dai click pe nume, încarcă din nou pagina cu id-ul publisherului -->
+                    <a asp-page="./Index" asp-route-id="@item.ID">
+                        @item.PublisherName
+                    </a>
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
+
+@if (Model.PublisherID != null && Model.PublisherData.Books != null && Model.PublisherData.Books.Any())
+{
+    <h3>Books for selected publisher</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publishing date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model.PublisherData.Books)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.Author?.FullName</td>
+                    <td>@book.PublishingDate.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (Model.PublisherID != null)
+{
+    <p><em>This publisher has no books.</em></p>
+}

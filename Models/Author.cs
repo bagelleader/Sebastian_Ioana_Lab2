@@ -13,7 +13,13 @@ namespace Sebastian_Ioana_Lab2.Models
         [Display(Name = "Last Name")]
         public string LastName { get; set; } = string.Empty;
 
+        [Display(Name = "Email Address")]
+        [DataType(DataType.EmailAddress)]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        public string? Email { get; set; }
+
         public ICollection<Book>? Books { get; set; }
+
         public string FullName => $"{FirstName} {LastName}";
     }
 }
