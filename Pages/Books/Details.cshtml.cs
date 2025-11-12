@@ -5,9 +5,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Sebastian_Ioana_Lab2.Data;
 using Sebastian_Ioana_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace Sebastian_Ioana_Lab2.Pages.Books
 {
+    [Authorize]
     public class DetailsModel : PageModel
     {
         private readonly Sebastian_Ioana_Lab2Context _context;

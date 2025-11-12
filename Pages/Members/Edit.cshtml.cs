@@ -8,9 +8,12 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Sebastian_Ioana_Lab2.Data;
 using Sebastian_Ioana_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace Sebastian_Ioana_Lab2.Pages.Members
 {
+    [Authorize(Roles = "Admin")]
     public class EditModel : PageModel
     {
         private readonly Sebastian_Ioana_Lab2.Data.Sebastian_Ioana_Lab2Context _context;

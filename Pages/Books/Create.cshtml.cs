@@ -1,13 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Sebastian_Ioana_Lab2.Data;
 using Sebastian_Ioana_Lab2.Models;
-using System.Threading.Tasks;
 using Sebastian_Ioana_Lab2.Models;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace Sebastian_Ioana_Lab2.Pages.Books
 {
+    [Authorize]
     public class CreateModel : BookCategoriesPageModel
     {
         private readonly Sebastian_Ioana_Lab2Context _context;
